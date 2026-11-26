@@ -57,6 +57,39 @@ VR_mujoco_ik/             Telegrip + MuJoCo + Pinocchio IK 一体化 VR 控制�
 
 ## 最短完整流程
 
+### 笔记本一键启动真机遥操（不采数据）
+
+在笔记本的仓库根目录运行：
+
+```bash
+./start_real_teleop.sh --check   # 只读预检，不启动服务或使能电机
+./start_real_teleop.sh           # 实际启动，默认连接 user@192.168.50.2
+```
+
+脚本依次打开四个 GNOME Terminal 窗口：AGX host、Telegrip、遥操客户端、
+真机 IK 桥接。先等待 host 端口及客户端状态就绪，再启动后续组件；不会运行
+`record.py`。默认通过 `--no-viewer` 关闭 MuJoCo 可视化窗口，后台 IK 仍运行；
+需要该窗口时执行 `./start_real_teleop.sh --viewer`。
+启动 host 会使能电机并让升降回上限位，应先清空运动区域。
+头显仍需访问 `https://笔记本IP:8443` 并进入 VR，松开左右 grip，等 IK 窗口
+出现 `command bridge ARMED` 后再操作。
+
+地址变化时使用 `./start_real_teleop.sh --robot-ip 新IP`。默认使用笔记本
+`lerobot5` / `hei-rebot-vr` 环境和 AGX `/home/user/miniforge3` 下的 `lerobot5`；
+SSH 必须能免交互登录。路径与环境覆盖参数见 `--help`；`--dry-run` 仅显示计划，
+不连接机器人。预检只检查占用、配置及依赖，不代表相机画面、机械状态或遥操已验收。
+
+不要和已运行的手动 host、VR、`teleoperate.py` 或 `record.py` 混用；脚本发现
+占用会退出，不接管或强杀已有服务。若启动中途失败，已打开的服务窗口保留，
+请查看错误并按下述顺序停机，不要反复点击启动。
+
+退出顺序：IK 窗口 `Ctrl+C` → 客户端窗口 `Ctrl+C` → host 窗口 `Ctrl+C`，
+等待双臂安全回零并退出 → Telegrip 窗口 `Ctrl+C`。不要直接关闭运行中的 host
+窗口；回零失败时遵循原 host 的支撑机械臂及 `DISABLE` 提示。脚本不自动发送
+`DISABLE`，不自动强杀，也不改变原有电机参数、标定或安全停机逻辑。
+
+### 分终端手动启动
+
 先完成 [纯仿真练习](VR_mujoco_ik/README_zh.md#2a-先用完整模型测试-vr-仿真)，练习时不运行 host/客户端/真机桥接。之后实机按这个顺序走：
 
 1. 机器人端确认 udev 端口、相机和达妙电机可用。
@@ -544,3 +577,14 @@ Failed to connect to Speech Dispatcher
 ### ACT 推理 KeyError: observation.images.*
 
 通常是模型训练时的相机名字和当前机器人配置不一致。旧两相机数据可能是 `front/wrist`，当前三相机是 `front/left_wrist/right_wrist`。这种情况建议重新录三相机数据并训练。
+
+### PICO USB 有线遥操
+
+仓库根目录新增 `./start_real_teleop_usb.sh`，默认 AGX 为 `192.168.50.2`、不开 viewer、
+不采集数据。先运行 `--check`，再运行 `--vr-only`，在 Pico 打开
+`https://localhost:8443` 并进入 VR。完整启动先验证 USB 双手柄输入，再启动机器人。
+退出测试用 Telegrip 后才能运行完整启动，避免端口冲突。
+
+首次授权、真机启动/退出、拔插恢复与 Wi-Fi/USB 性能对照见根目录
+[`PICO_USB_WIRED_TELEOP.md`](../../../../PICO_USB_WIRED_TELEOP.md)。USB 断流后 IK 保持锁定，
+恢复连接也需正常重启 IK，不能自动回退 Wi-Fi。

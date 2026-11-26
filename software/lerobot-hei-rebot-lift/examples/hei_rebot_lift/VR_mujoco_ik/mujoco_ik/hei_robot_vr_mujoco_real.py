@@ -9,6 +9,7 @@ protocol consumed by examples/hei_rebot_lift/teleoperate.py or record.py.
 from __future__ import annotations
 
 import argparse
+import os
 import time
 from pathlib import Path
 
@@ -350,12 +351,16 @@ class HEIRobotVRRealController(HEIRobotVRSimulator):
             self._sync_model_from_robot_feedback()
 
         if self.bridge_armed and not fresh:
+            if os.environ.get("HEI_VR_USB_ONLY") == "1":
+                self.usb_rearm_required = True
+                print("[HEI VR Real] USB input lost; restart IK after checking the link to re-arm.", flush=True)
             self._lock_bridge("VR stream timed out")
         elif self.bridge_armed and not feedback_fresh:
             self._lock_bridge("robot-state feedback timed out")
 
         can_arm = feedback_fresh and (self.args.allow_no_feedback or self.robot_feedback is not None)
-        if fresh and can_arm and not right_grip and not left_grip and not self.bridge_armed:
+        if (fresh and can_arm and not right_grip and not left_grip and not self.bridge_armed
+                and not getattr(self, "usb_rearm_required", False)):
             self.bridge_armed = True
             arm_message = (
                 "legacy mode without feedback"

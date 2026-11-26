@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
+import os
+import uuid
 import json
 import logging
 import ssl
@@ -14,6 +17,7 @@ import websockets
 import zmq
 
 from ..config import TelegripConfig, get_config_data
+from ..link_diagnostics import LinkDiagnostics, valid_controllers
 
 logger = logging.getLogger(__name__)
 HEAD_POSE_LOG = Path("/tmp/telegrip_head_pose.log")
@@ -26,6 +30,8 @@ class VRWebSocketServer:
         self.command_queue = command_queue
         self.config = config
         self.clients: Set = set()
+        self.usb_only = os.environ.get("HEI_VR_USB_ONLY") == "1"
+        self.diagnostics = LinkDiagnostics(self.usb_only)
         self.server = None
         self.is_running = False
         self.last_head_log_time = 0.0
@@ -93,7 +99,7 @@ class VRWebSocketServer:
 
         self.server = await websockets.serve(
             self.websocket_handler,
-            self.config.host_ip,
+            "127.0.0.1" if self.usb_only else self.config.host_ip,
             self.config.websocket_port,
             ssl=ssl_context,
             process_request=self._process_request,
@@ -138,8 +144,35 @@ class VRWebSocketServer:
     async def websocket_handler(self, websocket, path=None):
         client_address = websocket.remote_address
         logger.info("VR client connected: %s", client_address)
+        if self.usb_only and (self.clients or client_address[0] != "127.0.0.1"):
+            await websocket.close(code=1008, reason="USB mode permits one loopback client only")
+            return
         self.clients.add(websocket)
+        session = uuid.uuid4().hex
+        pending = {}
+        issued = {}
+        self.diagnostics.add("connect", session, peer=client_address[0])
 
+        async def probe():
+            sequence = 0
+            while True:
+                now = time.monotonic()
+                for nonce, sent in list(pending.items()):
+                    if now - sent >= 1.0:
+                        self.diagnostics.add("timeout", session, request=nonce, sent=sent)
+                        pending.pop(nonce)
+                for nonce, sent in list(issued.items()):
+                    if now - sent > 1.0:
+                        issued.pop(nonce)
+                nonce = f"{session}:{sequence}"
+                sequence += 1
+                sent = time.monotonic()
+                pending[nonce] = issued[nonce] = sent
+                self.diagnostics.add("sent", session, request=nonce, sent=sent)
+                await websocket.send(json.dumps({"type": "link_probe", "id": nonce}))
+                await asyncio.sleep(0.1)
+
+        probe_task = asyncio.create_task(probe())
         try:
             async for message in websocket:
                 try:
@@ -148,6 +181,28 @@ class VRWebSocketServer:
                     logger.warning("Received non-JSON message from %s", client_address)
                     continue
 
+                if not isinstance(data, dict):
+                    continue
+                if data.get("type") == "link_echo":
+                    nonce = data.get("id")
+                    sent = pending.pop(nonce, None) if isinstance(nonce, str) else None
+                    if sent is not None:
+                        elapsed = time.monotonic() - sent
+                        self.diagnostics.add("rtt" if elapsed < 1.0 else "timeout", session,
+                                             request=nonce, sent=sent, ms=elapsed * 1000)
+                    continue  # Diagnostics must never refresh the IK watchdog.
+                if self.usb_only:
+                    nonce = data.get("_link_nonce")
+                    sent = issued.get(nonce) if isinstance(nonce, str) else None
+                    if sent is None or time.monotonic() - sent > 0.5:
+                        continue  # Reject old queued controls, using only the server's clock.
+                if "leftController" in data or "rightController" in data:
+                    valid = valid_controllers(data)
+                    released = valid and all(not data[key].get("gripActive")
+                                             for key in ("leftController", "rightController"))
+                    self.diagnostics.add("frame", session, valid=valid, released=released)
+                    if self.usb_only and not valid:
+                        continue  # Missing tracking must not keep real commands alive.
                 self._log_head_pose(data)
                 self._log_control_state(data)
                 if self.zmq_socket is not None:
@@ -157,6 +212,12 @@ class VRWebSocketServer:
         except websockets.exceptions.ConnectionClosedError as exc:
             logger.warning("VR client %s disconnected with error: %s", client_address, exc)
         finally:
+            probe_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError, websockets.exceptions.ConnectionClosed):
+                await probe_task
+            for nonce, sent in pending.items():
+                self.diagnostics.add("timeout", session, request=nonce, sent=sent)
+            self.diagnostics.add("disconnect", session)
             self.clients.discard(websocket)
 
     def _log_head_pose(self, data: dict) -> None:

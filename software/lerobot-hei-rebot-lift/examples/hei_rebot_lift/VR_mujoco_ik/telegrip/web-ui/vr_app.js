@@ -2,6 +2,7 @@ const state = {
   config: null,
   websocket: null,
   xrSession: null,
+  linkNonce: null,
   brandHud: null,
   headText: null,
   image: {
@@ -42,6 +43,16 @@ function websocketUrl() {
 function connectWebSocket() {
   const url = websocketUrl();
   state.websocket = new WebSocket(url);
+  state.websocket.onmessage = event => {
+    let message;
+    try { message = JSON.parse(event.data); } catch (_) { return; }
+    if (message.type === 'link_probe' && typeof message.id === 'string') {
+      state.linkNonce = message.id;
+      if (state.websocket.readyState === WebSocket.OPEN) {
+        state.websocket.send(JSON.stringify({ type: 'link_echo', id: message.id }));
+      }
+    }
+  };
   state.websocket.onopen = () => setStatus(`VR data connected: ${url}`);
   state.websocket.onerror = () => setStatus('VR data connection error');
   state.websocket.onclose = () => setStatus('VR data disconnected');
@@ -542,6 +553,7 @@ async function setupOptionalCameraPanels() {
 function controllerData(handEl, hand, buttons) {
   const payload = {
     hand,
+    tracked: false,
     position: null,
     rotation: null,
     quaternion: null,
@@ -558,7 +570,14 @@ function controllerData(handEl, hand, buttons) {
     payload.bButton = buttons.b ? 1 : 0;
   }
 
-  if (!handEl?.object3D?.visible) return payload;
+  const scene = document.querySelector('a-scene');
+  const source = Array.from(state.xrSession?.inputSources || []).find(item => item.handedness === hand);
+  const referenceSpace = scene?.renderer?.xr?.getReferenceSpace();
+  // A-Frame entities start at (0,0,0) even when a controller is asleep or absent.
+  // Require an actual XR grip pose before declaring the controller tracked.
+  if (!source?.gripSpace || !scene?.frame || !referenceSpace ||
+      !scene.frame.getPose(source.gripSpace, referenceSpace) || !handEl?.object3D?.visible) return payload;
+  payload.tracked = true;
 
   const pos = handEl.object3D.position;
   const rot = handEl.object3D.rotation;
@@ -603,6 +622,7 @@ AFRAME.registerComponent('telegrip-vr-bridge', {
   sendButtonEvent: function (hand, button, pressed) {
     if (!state.websocket || state.websocket.readyState !== WebSocket.OPEN) return;
     state.websocket.send(JSON.stringify({
+      _link_nonce: state.linkNonce,
       type: pressed ? 'button_press' : 'button_release',
       hand,
       button,
@@ -615,6 +635,7 @@ AFRAME.registerComponent('telegrip-vr-bridge', {
     if (!state.websocket || state.websocket.readyState !== WebSocket.OPEN) return;
     state.websocket.send(JSON.stringify({
       hand,
+      _link_nonce: state.linkNonce,
       [releaseKey]: true
     }));
   },
@@ -740,8 +761,11 @@ AFRAME.registerComponent('telegrip-vr-bridge', {
   tick: function () {
     if (!state.xrSession || !state.websocket || state.websocket.readyState !== WebSocket.OPEN) return;
 
+    // Skip poses while a previous frame is queued; never replay a growing backlog.
+    if (state.websocket.bufferedAmount > 0) return;
     this.updateGamepads();
     state.websocket.send(JSON.stringify({
+      _link_nonce: state.linkNonce,
       timestamp: Date.now(),
       head: this.headData(),
       leftController: controllerData(this.leftHand, 'left', this.leftButtons),

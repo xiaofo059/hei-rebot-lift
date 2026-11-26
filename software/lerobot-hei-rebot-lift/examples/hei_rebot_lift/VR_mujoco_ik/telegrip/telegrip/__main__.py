@@ -102,13 +102,28 @@ async def main() -> None:
             self.end_headers()
 
         def _send_json(self, payload: dict, status: int = 200):
+            body = json.dumps(payload).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(json.dumps(payload).encode("utf-8"))
+            self.wfile.write(body)
 
         def do_GET(self):
             parsed_path = urlparse(self.path)
+
+            if parsed_path.path == "/api/vr/diagnostics":
+                if self.client_address[0] not in {"127.0.0.1", "::1"}:
+                    self._send_json({"error": "local diagnostics only"}, status=403)
+                    return
+                try:
+                    after = int(parse_qs(parsed_path.query).get("after", ["0"])[0])
+                except ValueError:
+                    self._send_json({"error": "invalid cursor"}, status=400)
+                    return
+                self._send_json(vr_server.diagnostics.snapshot(after) if vr_server else {},
+                                status=200 if vr_server else 503)
+                return
 
             if parsed_path.path == "/api/config":
                 self._send_json(get_config_data())
