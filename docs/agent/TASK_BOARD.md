@@ -1,7 +1,7 @@
 # 多 Agent 任务台账（TASK_BOARD）
 
 > ⚠️ **本文件由 Codex 单写。** DSH 仅在 003-DOCS 初始化时写入一次；之后任何 DSH 不得修改本文件。
-> 状态定义与流转见 [../MULTI_AGENT_WORKFLOW.md](../MULTI_AGENT_WORKFLOW.md) 第 15 节。
+> 状态定义与流转见 [MULTI_AGENT_WORKFLOW.md](MULTI_AGENT_WORKFLOW.md) 第 15 节。
 > **只有 Codex 确认验收后才能写入 `DONE`；执行 Agent 报告结束不等于验收通过。**
 
 初始化时间：2026-10-14（Asia/Shanghai）｜初始化者：DSH-LAPTOP（003-DOCS）｜base SHA：`3bef400fcf6cc9860d16f23f0140f3bb255b2716`

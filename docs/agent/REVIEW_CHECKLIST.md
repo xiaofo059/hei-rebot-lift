@@ -1,7 +1,7 @@
 # 独立 Review 检查清单
 
 > 使用者：**Codex**（独立于执行端）。执行 Agent 不得用本清单自证通过。
-> 关联：[../MULTI_AGENT_WORKFLOW.md](../MULTI_AGENT_WORKFLOW.md) 第 9 节、[TASK_TEMPLATE.md](TASK_TEMPLATE.md)。
+> 关联：[MULTI_AGENT_WORKFLOW.md](MULTI_AGENT_WORKFLOW.md) 第 9 节、[TASK_TEMPLATE.md](TASK_TEMPLATE.md)。
 >
 > **适用范围**：本清单服务于**未来的代码、仿真与集成开发任务**，不只是文档任务。
 > 各节按任务类型取用：文档任务通常看 A/B/C/I/J/K；代码与硬件相关任务必须覆盖 D–H。

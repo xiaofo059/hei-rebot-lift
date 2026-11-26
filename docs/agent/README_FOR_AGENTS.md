@@ -14,10 +14,10 @@ HEI ReBot Lift 是双臂、升降平台、四轮 O 型全向底盘和三相机�
 | --- | --- |
 | 母项目 | `https://github.com/lipengdong/hei-rebot-lift`，远端 `upstream` |
 | 用户 Fork | `https://github.com/xiaofo059/hei-rebot-lift`，远端 `origin` |
-| HEI 项目版本 | [VERSION](VERSION)：`0.2.0`；发布说明见 [CHANGELOG.md](CHANGELOG.md) |
-| 内置 LeRobot | `0.6.2`；[UPSTREAM.md](software/lerobot-hei-rebot-lift/UPSTREAM.md) 记录基线 `b9cb121cb7d4e3e26ec5c906d08dda68d151ba52` |
+| HEI 项目版本 | [VERSION](../../VERSION)：`0.2.0`；发布说明见 [CHANGELOG.md](../../CHANGELOG.md) |
+| 内置 LeRobot | `0.6.2`；[UPSTREAM.md](../../software/lerobot-hei-rebot-lift/UPSTREAM.md) 记录基线 `b9cb121cb7d4e3e26ec5c906d08dda68d151ba52` |
 | 当前分工 | 笔记本：PICO 4/MuJoCo、录制、训练及开发；Jetson AGX：实机 host、硬件接入及后续 ROS 执行 |
-| 自研入口 | [extensions/README.md](extensions/README.md)、[extensions/ros2_ws/README.md](extensions/ros2_ws/README.md) |
+| 自研入口 | [extensions/README.md](../../extensions/README.md)、[extensions/ros2_ws/README.md](../../extensions/ros2_ws/README.md) |
 | 当前阶段 | 用户已反馈 PICO 4 的 MuJoCo 遥操作成功；下一步建议固定基线并验证仿真录制—训练—推理闭环 |
 
 **证据分级贯穿全文：**
@@ -56,70 +56,70 @@ git ls-files
 | 顺序与文件 | 作用 / 为什么先读 | 依赖与注意点 |
 | --- | --- | --- |
 | 1. [README_FOR_AGENTS.md](README_FOR_AGENTS.md) | 当前架构、任务路由、证据等级和交接状态 | 全项目索引；动态状态以重新检查为准 |
-| 2. [README_zh.md](README_zh.md) | 整机概览、安装角色、仿真与实机启动 | 不把电脑 IP 与机器人 IP 混用；命令可能引起运动 |
-| 3. [docs/git_workflow_zh.md](docs/git_workflow_zh.md) | main/dev、功能分支、双机同步、自研目录及部署版本 | 采用最新工作区内容；文档中的规划目录并非全部已创建 |
-| 4. [docs/README_zh.md](docs/README_zh.md) | 子文档职责、语言和参数同步规则 | 找到领域教程，不重复维护安装说明 |
-| 5. [软件 AGENTS.md](software/lerobot-hei-rebot-lift/AGENTS.md) | 软件子树的依赖、类型、导入、检查规范 | 修改该子树前读；其中部分概览路径有历史表述，需以当前树核对 |
-| 6. [UPSTREAM.md](software/lerobot-hei-rebot-lift/UPSTREAM.md) | LeRobot 基线和 HEI 必须保留的集成边界 | 与 CHANGELOG、pyproject、robot 注册一起检查升级 |
+| 2. [README_zh.md](../../README_zh.md) | 整机概览、安装角色、仿真与实机启动 | 不把电脑 IP 与机器人 IP 混用；命令可能引起运动 |
+| 3. [docs/workflow/git_workflow_zh.md](../workflow/git_workflow_zh.md) | main/dev、功能分支、双机同步、自研目录及部署版本 | 采用最新工作区内容；文档中的规划目录并非全部已创建 |
+| 4. [docs/README_zh.md](../README_zh.md) | 子文档职责、语言和参数同步规则 | 找到领域教程，不重复维护安装说明 |
+| 5. [软件 AGENTS.md](../../software/lerobot-hei-rebot-lift/AGENTS.md) | 软件子树的依赖、类型、导入、检查规范 | 修改该子树前读；其中部分概览路径有历史表述，需以当前树核对 |
+| 6. [UPSTREAM.md](../../software/lerobot-hei-rebot-lift/UPSTREAM.md) | LeRobot 基线和 HEI 必须保留的集成边界 | 与 CHANGELOG、pyproject、robot 注册一起检查升级 |
 
 ### P1：理解主架构，再定位模块
 
 | 文件 | 主要作用 / 推荐原因 | 依赖关系 |
 | --- | --- | --- |
-| [软件 README_zh.md](software/lerobot-hei-rebot-lift/README_zh.md) | 软件模块导航，区分 LeRobot 通用功能和 HEI 工作流 | 根 README、examples、driver |
-| [pyproject.toml](software/lerobot-hei-rebot-lift/pyproject.toml) | 包版本、Python 约束、extras、CLI 映射、Ruff/Mypy/Pytest 配置 | 安装和脚本入口的实际依据 |
-| [HEI examples README_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README_zh.md) | 调试→遥操作→录制→清洗→训练→实机推理 | 所有 HEI 客户端及 host |
-| [驱动 README_zh.md](software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/README_zh.md) | 设备、单位、配置与看门狗说明 | 必须与下列配置和实现一起看 |
-| [config_hei_rebot_lift.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/config_hei_rebot_lift.py) | 串口、电机、限位、相机和网络默认值 | RobotConfig 注册；host/client 共用约定 |
-| [hei_rebot_lift.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py) | `HeiRebotLift`、各执行机构 runtime、18 维接口 | Damiao U2CAN、串口 IO、相机工厂 |
-| [hei_rebot_lift_host.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py) | ZMQ 接收动作、发送观测、超时处理与退出 | 直接调用实机驱动，会连接、使能和回零 |
-| [hei_rebot_lift_client.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_client.py) | HEI 客户端字段和新旧观测协议兼容 | 继承 [lekiwi_client.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/lekiwi/lekiwi_client.py)，网络及缓存逻辑在父类 |
-| [VR README_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/README_zh.md) | 仿真/实机入口、手柄、环境与解锁条件 | Telegrip、完整模型控制器、VRActionReceiver |
-| [ROS 工作空间 README](extensions/ros2_ws/README.md) | 自研包边界、预定命名和构建方式 | 当前只是骨架，不存在已部署的 ROS 2 控制链路 |
+| [软件 README_zh.md](../../software/lerobot-hei-rebot-lift/README_zh.md) | 软件模块导航，区分 LeRobot 通用功能和 HEI 工作流 | 根 README、examples、driver |
+| [pyproject.toml](../../software/lerobot-hei-rebot-lift/pyproject.toml) | 包版本、Python 约束、extras、CLI 映射、Ruff/Mypy/Pytest 配置 | 安装和脚本入口的实际依据 |
+| [HEI examples README_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README_zh.md) | 调试→遥操作→录制→清洗→训练→实机推理 | 所有 HEI 客户端及 host |
+| [驱动 README_zh.md](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/README_zh.md) | 设备、单位、配置与看门狗说明 | 必须与下列配置和实现一起看 |
+| [config_hei_rebot_lift.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/config_hei_rebot_lift.py) | 串口、电机、限位、相机和网络默认值 | RobotConfig 注册；host/client 共用约定 |
+| [hei_rebot_lift.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py) | `HeiRebotLift`、各执行机构 runtime、18 维接口 | Damiao U2CAN、串口 IO、相机工厂 |
+| [hei_rebot_lift_host.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py) | ZMQ 接收动作、发送观测、超时处理与退出 | 直接调用实机驱动，会连接、使能和回零 |
+| [hei_rebot_lift_client.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_client.py) | HEI 客户端字段和新旧观测协议兼容 | 继承 [lekiwi_client.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/lekiwi/lekiwi_client.py)，网络及缓存逻辑在父类 |
+| [VR README_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/README_zh.md) | 仿真/实机入口、手柄、环境与解锁条件 | Telegrip、完整模型控制器、VRActionReceiver |
+| [ROS 工作空间 README](../../extensions/ros2_ws/README.md) | 自研包边界、预定命名和构建方式 | 当前只是骨架，不存在已部署的 ROS 2 控制链路 |
 
 ### P2：按开发对象深入，不必一次读完
 
 | 文件或精确入口 | 作用 / 推荐原因 | 依赖关系 |
 | --- | --- | --- |
-| [telegrip/README_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/README_zh.md)、[config.yaml](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/config.yaml) | WebXR、端口与可选图像回传 | HTTPS/WSS、ZMQ；图像回传默认关闭 |
-| [telegrip/__main__.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/telegrip/__main__.py)、[vr_ws_server.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/telegrip/inputs/vr_ws_server.py) | 网页服务、WebSocket 接收和 ZMQ 发布 | 前端消息原样进入 VR 数据通道 |
-| [web-ui/index.html](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/web-ui/index.html)、[vr_app.js](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/web-ui/vr_app.js) | PICO/Quest 兼容性、位姿/按钮字段的入口 | A-Frame 手柄实体、WebXR inputSources；不要只看 Python 接收端 |
-| [mujoco_ik/README_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/README_zh.md) | 仿真入口与 IK 平滑说明 | 完整模型、旧双臂模型、数据及物理教程 |
-| [hei_robot_vr_mujoco_sim.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_sim.py) | 完整模型控制、目标过滤、工作空间约束、稳定抓取 | Kinematics、场景构建；多个模式的基类 |
-| [pinocchio_kinematic.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/src/pinocchio_kinematic.py) | `Kinematics` 的 FK、CasADi/IPOPT IK、限位与连续性 | URDF reduced model；同时影响仿真和真机桥 |
-| [hei_robot_keyboard_mujoco_sim.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_mujoco_sim.py) | 键盘模式及相对 TCP 操作 | 复用 VR 仿真基类，替换输入 |
-| [hei_robot_vr_mujoco_real.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_real.py)、[vr_control.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/vr_control.py) | 真机桥、反馈解锁、单位转换与完整动作 | 6558 动作、6559 反馈，再由 client 发至 host |
-| [hei_robot_mujoco_scene.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_scene.py)、[hei_robot_mujoco_physics_scene.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_physics_scene.py) | URDF→场景、相机与物体；接触场景构建 | VR/键盘模拟器与快照渲染器 |
-| [hei_robot_vr_mujoco_physics.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_physics.py)、[hei_robot_keyboard_mujoco_physics.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_mujoco_physics.py) | 接触物理、软吸附及无辅助模式 | `mj_step`；与稳定抓取采集模式区分 |
-| [SIM_DATASET_WORKFLOW_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/SIM_DATASET_WORKFLOW_zh.md) | 仿真采集、可视化、训练及推理步骤 | 两环境、独立服务端/客户端 |
-| [hei_robot_mujoco_zmq_protocol.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_zmq_protocol.py) | 18 维顺序、三相机、编解码和 hold action | MuJoCo 与 LeRobot 共同依赖的轻量协议 |
-| [hei_robot_mujoco_dataset_adapter.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_dataset_adapter.py) | 仿真状态/动作与实机 schema 换算、渲染快照 | 协议、模型和模拟器 |
-| [hei_robot_mujoco_zmq_server.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_zmq_server.py)、[hei_robot_keyboard_dataset_server.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_dataset_server.py) | VR/策略与键盘数据服务端 | adapter、模拟器、[异步发布器](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_observation_publisher.py) |
-| [record_mujoco.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/record_mujoco.py)、[rollout_mujoco.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/rollout_mujoco.py) | 仿真采集客户端与策略客户端 | 轻量协议 + LeRobot，不在采集客户端导入 MuJoCo |
-| [teleoperate.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/teleoperate.py)、[record.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/record.py) | 实机遥操作与数据录制 | HeiRebotLiftClient、VRActionReceiver、processor/datasets |
-| [replay.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/replay.py)、[evaluate.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/evaluate.py)、[rollout.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/rollout.py) | 实机回放、ACT 评估录制、通用策略执行 | 数据/模型→client；退出也可能发运动指令 |
-| [dm_can.py](software/lerobot-hei-rebot-lift/src/lerobot/motors/damiao_u2can/dm_can.py) | `Motor`、`MotorControl`、协议帧、模式和参数读写 | HEI 专用串口 U2CAN 实现；与通用 Damiao 后端区分 |
-| [lerobot_dataset.py](software/lerobot-hei-rebot-lift/src/lerobot/datasets/lerobot_dataset.py)、[dataset_writer.py](software/lerobot-hei-rebot-lift/src/lerobot/datasets/dataset_writer.py)、[dataset_metadata.py](software/lerobot-hei-rebot-lift/src/lerobot/datasets/dataset_metadata.py) | 数据集外观、写入与元数据 | record→LeRobotDataset→writer/reader；不是只有 Hugging Face datasets 包 |
-| [lerobot_train.py](software/lerobot-hei-rebot-lift/src/lerobot/scripts/lerobot_train.py)、[configs/train.py](software/lerobot-hei-rebot-lift/src/lerobot/configs/train.py)、[policies/factory.py](software/lerobot-hei-rebot-lift/src/lerobot/policies/factory.py) | 训练入口、配置、策略/processor 工厂 | datasets、optim、distributed、checkpoint |
-| [rollout/context.py](software/lerobot-hei-rebot-lift/src/lerobot/rollout/context.py)、[strategies/base.py](software/lerobot-hei-rebot-lift/src/lerobot/rollout/strategies/base.py)、[strategies/core.py](software/lerobot-hei-rebot-lift/src/lerobot/rollout/strategies/core.py) | 上下文构建、执行循环与退出复位 | [configs.py](software/lerobot-hei-rebot-lift/src/lerobot/rollout/configs.py)、sync/RTC、robot/processor |
-| [HEI_robot_urdf/README_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/README_zh.md)、[实际 URDF](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/urdf/HEI_robot_urdf.urdf) | 关节、TCP、夹爪和传感器模型 | IK、MuJoCo、后续 ROS description 的几何依据 |
+| [telegrip/README_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/README_zh.md)、[config.yaml](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/config.yaml) | WebXR、端口与可选图像回传 | HTTPS/WSS、ZMQ；图像回传默认关闭 |
+| [telegrip/__main__.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/telegrip/__main__.py)、[vr_ws_server.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/telegrip/inputs/vr_ws_server.py) | 网页服务、WebSocket 接收和 ZMQ 发布 | 前端消息原样进入 VR 数据通道 |
+| [web-ui/index.html](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/web-ui/index.html)、[vr_app.js](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/telegrip/web-ui/vr_app.js) | PICO/Quest 兼容性、位姿/按钮字段的入口 | A-Frame 手柄实体、WebXR inputSources；不要只看 Python 接收端 |
+| [mujoco_ik/README_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/README_zh.md) | 仿真入口与 IK 平滑说明 | 完整模型、旧双臂模型、数据及物理教程 |
+| [hei_robot_vr_mujoco_sim.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_sim.py) | 完整模型控制、目标过滤、工作空间约束、稳定抓取 | Kinematics、场景构建；多个模式的基类 |
+| [pinocchio_kinematic.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/src/pinocchio_kinematic.py) | `Kinematics` 的 FK、CasADi/IPOPT IK、限位与连续性 | URDF reduced model；同时影响仿真和真机桥 |
+| [hei_robot_keyboard_mujoco_sim.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_mujoco_sim.py) | 键盘模式及相对 TCP 操作 | 复用 VR 仿真基类，替换输入 |
+| [hei_robot_vr_mujoco_real.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_real.py)、[vr_control.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/vr_control.py) | 真机桥、反馈解锁、单位转换与完整动作 | 6558 动作、6559 反馈，再由 client 发至 host |
+| [hei_robot_mujoco_scene.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_scene.py)、[hei_robot_mujoco_physics_scene.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_physics_scene.py) | URDF→场景、相机与物体；接触场景构建 | VR/键盘模拟器与快照渲染器 |
+| [hei_robot_vr_mujoco_physics.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_vr_mujoco_physics.py)、[hei_robot_keyboard_mujoco_physics.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_mujoco_physics.py) | 接触物理、软吸附及无辅助模式 | `mj_step`；与稳定抓取采集模式区分 |
+| [SIM_DATASET_WORKFLOW_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/SIM_DATASET_WORKFLOW_zh.md) | 仿真采集、可视化、训练及推理步骤 | 两环境、独立服务端/客户端 |
+| [hei_robot_mujoco_zmq_protocol.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_zmq_protocol.py) | 18 维顺序、三相机、编解码和 hold action | MuJoCo 与 LeRobot 共同依赖的轻量协议 |
+| [hei_robot_mujoco_dataset_adapter.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_dataset_adapter.py) | 仿真状态/动作与实机 schema 换算、渲染快照 | 协议、模型和模拟器 |
+| [hei_robot_mujoco_zmq_server.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_zmq_server.py)、[hei_robot_keyboard_dataset_server.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_keyboard_dataset_server.py) | VR/策略与键盘数据服务端 | adapter、模拟器、[异步发布器](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/hei_robot_mujoco_observation_publisher.py) |
+| [record_mujoco.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/record_mujoco.py)、[rollout_mujoco.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/rollout_mujoco.py) | 仿真采集客户端与策略客户端 | 轻量协议 + LeRobot，不在采集客户端导入 MuJoCo |
+| [teleoperate.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/teleoperate.py)、[record.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/record.py) | 实机遥操作与数据录制 | HeiRebotLiftClient、VRActionReceiver、processor/datasets |
+| [replay.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/replay.py)、[evaluate.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/evaluate.py)、[rollout.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/rollout.py) | 实机回放、ACT 评估录制、通用策略执行 | 数据/模型→client；退出也可能发运动指令 |
+| [dm_can.py](../../software/lerobot-hei-rebot-lift/src/lerobot/motors/damiao_u2can/dm_can.py) | `Motor`、`MotorControl`、协议帧、模式和参数读写 | HEI 专用串口 U2CAN 实现；与通用 Damiao 后端区分 |
+| [lerobot_dataset.py](../../software/lerobot-hei-rebot-lift/src/lerobot/datasets/lerobot_dataset.py)、[dataset_writer.py](../../software/lerobot-hei-rebot-lift/src/lerobot/datasets/dataset_writer.py)、[dataset_metadata.py](../../software/lerobot-hei-rebot-lift/src/lerobot/datasets/dataset_metadata.py) | 数据集外观、写入与元数据 | record→LeRobotDataset→writer/reader；不是只有 Hugging Face datasets 包 |
+| [lerobot_train.py](../../software/lerobot-hei-rebot-lift/src/lerobot/scripts/lerobot_train.py)、[configs/train.py](../../software/lerobot-hei-rebot-lift/src/lerobot/configs/train.py)、[policies/factory.py](../../software/lerobot-hei-rebot-lift/src/lerobot/policies/factory.py) | 训练入口、配置、策略/processor 工厂 | datasets、optim、distributed、checkpoint |
+| [rollout/context.py](../../software/lerobot-hei-rebot-lift/src/lerobot/rollout/context.py)、[strategies/base.py](../../software/lerobot-hei-rebot-lift/src/lerobot/rollout/strategies/base.py)、[strategies/core.py](../../software/lerobot-hei-rebot-lift/src/lerobot/rollout/strategies/core.py) | 上下文构建、执行循环与退出复位 | [configs.py](../../software/lerobot-hei-rebot-lift/src/lerobot/rollout/configs.py)、sync/RTC、robot/processor |
+| [HEI_robot_urdf/README_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/README_zh.md)、[实际 URDF](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/urdf/HEI_robot_urdf.urdf) | 关节、TCP、夹爪和传感器模型 | IK、MuJoCo、后续 ROS description 的几何依据 |
 
 ### P3：调试、测试、部署时按需查阅
 
 | 文件 | 作用 / 使用原因 | 依赖或边界 |
 | --- | --- | --- |
-| [hardware/README_zh.md](hardware/README_zh.md)、[HEI_ReBot_Lift_BOM.md](hardware/HEI_ReBot_Lift_BOM.md) | 硬件索引、器件和加工资料 | CAD/装配/实物共同核对，不把 BOM 当现场配置 |
-| [environment.yml](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/environment.yml)、[uv.lock](software/lerobot-hei-rebot-lift/uv.lock) | VR 依赖组合、LeRobot 开发锁定 | 两套 Python 环境，不互相替代 |
-| [Port_Binding_Wizard.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Port_Binding_Wizard.py) | 串口/相机识别和 udev 规则生成 | 会访问硬件/写规则，非纯离线工具 |
-| [Arm_Zero_Status_Test.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Arm_Zero_Status_Test.py) | 机械零位和状态 | 启动即写零位，不是只读测试 |
-| [Lift_Status_Test.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Lift_Status_Test.py)、[Chassis_Status_Test.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Chassis_Status_Test.py) | 升降/底盘单模块检查 | 升降启动会回零；底盘会使能并执行控制 |
-| [test_ik_cleanup.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/tests/test_ik_cleanup.py)、[test_ik_target_guard.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/tests/test_ik_target_guard.py) | 离线 IK 回归；假求解器检查限幅、连续性、目标拒绝 | unittest，VR 环境；不创建真实电机 |
-| [PHYSICS_GRASP_SIMULATION_zh.md](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/PHYSICS_GRASP_SIMULATION_zh.md) | 接触/软吸附测试参数 | 不能用稳定吸附演示替代物理验证 |
-| [inspect_mujoco_dataset.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/inspect_mujoco_dataset.py)、[preview_mujoco_cameras.py](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/preview_mujoco_cameras.py) | 检查样本字段、相机视角和图像 | 数据路径与仿真渲染环境 |
-| [CONTRIBUTING.md](software/lerobot-hei-rebot-lift/CONTRIBUTING.md)、[.pre-commit-config.yaml](software/lerobot-hei-rebot-lift/.pre-commit-config.yaml)、[Makefile](software/lerobot-hei-rebot-lift/Makefile) | 通用贡献、格式、类型与 E2E 检查 | 原 LeRobot 范围；pre-commit 的修复器可能改文件 |
-| [Camera_TF_SW2URDF_Guide_zh.md](docs/Camera_TF_SW2URDF_Guide_zh.md) | 相机机械坐标与 optical frame 设计 | 部分是历史建模说明，先对照实际 URDF |
-| [jetson_system_icons_zh.md](docs/jetson_system_icons_zh.md) | Jetson 图标/包管理故障记录 | 仅出现对应故障时使用，不是常规安装脚本 |
-| [docker/README.md](software/lerobot-hei-rebot-lift/docker/README.md)、[Dockerfile.jetson](software/lerobot-hei-rebot-lift/docker/Dockerfile.jetson) | 通用容器入口 | 不代表用户 JetPack、HEI、PICO 和 ROS 已通过容器联调 |
+| [hardware/README_zh.md](../../hardware/README_zh.md)、[HEI_ReBot_Lift_BOM.md](../../hardware/HEI_ReBot_Lift_BOM.md) | 硬件索引、器件和加工资料 | CAD/装配/实物共同核对，不把 BOM 当现场配置 |
+| [environment.yml](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/environment.yml)、[uv.lock](../../software/lerobot-hei-rebot-lift/uv.lock) | VR 依赖组合、LeRobot 开发锁定 | 两套 Python 环境，不互相替代 |
+| [Port_Binding_Wizard.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Port_Binding_Wizard.py) | 串口/相机识别和 udev 规则生成 | 会访问硬件/写规则，非纯离线工具 |
+| [Arm_Zero_Status_Test.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Arm_Zero_Status_Test.py) | 机械零位和状态 | 启动即写零位，不是只读测试 |
+| [Lift_Status_Test.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Lift_Status_Test.py)、[Chassis_Status_Test.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/Chassis_Status_Test.py) | 升降/底盘单模块检查 | 升降启动会回零；底盘会使能并执行控制 |
+| [test_ik_cleanup.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/tests/test_ik_cleanup.py)、[test_ik_target_guard.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/tests/test_ik_target_guard.py) | 离线 IK 回归；假求解器检查限幅、连续性、目标拒绝 | unittest，VR 环境；不创建真实电机 |
+| [PHYSICS_GRASP_SIMULATION_zh.md](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/PHYSICS_GRASP_SIMULATION_zh.md) | 接触/软吸附测试参数 | 不能用稳定吸附演示替代物理验证 |
+| [inspect_mujoco_dataset.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/inspect_mujoco_dataset.py)、[preview_mujoco_cameras.py](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/preview_mujoco_cameras.py) | 检查样本字段、相机视角和图像 | 数据路径与仿真渲染环境 |
+| [CONTRIBUTING.md](../../software/lerobot-hei-rebot-lift/CONTRIBUTING.md)、[.pre-commit-config.yaml](../../software/lerobot-hei-rebot-lift/.pre-commit-config.yaml)、[Makefile](../../software/lerobot-hei-rebot-lift/Makefile) | 通用贡献、格式、类型与 E2E 检查 | 原 LeRobot 范围；pre-commit 的修复器可能改文件 |
+| [Camera_TF_SW2URDF_Guide_zh.md](../guides/Camera_TF_SW2URDF_Guide_zh.md) | 相机机械坐标与 optical frame 设计 | 部分是历史建模说明，先对照实际 URDF |
+| [jetson_system_icons_zh.md](../reports/jetson_system_icons_zh.md) | Jetson 图标/包管理故障记录 | 仅出现对应故障时使用，不是常规安装脚本 |
+| [docker/README.md](../../software/lerobot-hei-rebot-lift/docker/README.md)、[Dockerfile.jetson](../../software/lerobot-hei-rebot-lift/docker/Dockerfile.jetson) | 通用容器入口 | 不代表用户 JetPack、HEI、PICO 和 ROS 已通过容器联调 |
 
 ## 3. 项目完整目录结构
 
@@ -130,11 +130,12 @@ git ls-files
 
 ```text
 hei-rebot-lift/
-├── README_FOR_AGENTS.md                    # 本入口
 ├── README.md / README_zh.md / README_Fr.md / README_es.md
 ├── VERSION / CHANGELOG.md / LICENSE
 ├── .gitignore / .gitattributes             # 生成物忽略、CAD/表格二进制属性
-├── docs/                                  # 导航、Git 工作流、相机 TF、Jetson 排障
+├── docs/                                  # 分类文档与导航
+│   ├── agent/README_FOR_AGENTS.md           # 本入口
+│   └── plan/、guides/、reports/、workflow/   # 计划、指南、报告与工作流
 ├── hardware/
 │   ├── HEI_ReBot_Lift_BOM.md / .xlsx
 │   ├── Hei_robot_lift.STEP
@@ -287,8 +288,8 @@ flowchart LR
 | 实机 `rollout.py` | resolve_model_id → infer_rename_map → build_rollout_context → BaseStrategy setup/run/teardown | 三相机重命名、动作顺序、sync/RTC；默认退出复位可能运动 |
 | `replay.py` / `evaluate.py` | 前者执行已存动作；后者执行 ACT 并录制新的 eval episode | evaluate 不自动统计成功率，不是所有 VLA 的统一入口 |
 
-注册链路：[robots/__init__.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/__init__.py)
-导入 HEI；[robots/utils.py](software/lerobot-hei-rebot-lift/src/lerobot/robots/utils.py)
+注册链路：[robots/__init__.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/__init__.py)
+导入 HEI；[robots/utils.py](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/utils.py)
 在 `make_robot_from_config()` 中处理 `hei_rebot_lift` 和 `hei_rebot_lift_client`。
 新增机器人接口时应同时检查配置注册、工厂分支和 CLI，而不只添加一个类。
 
@@ -320,10 +321,10 @@ Node、Topic、Service、Action、ament 构建、Nav2、MoveIt 配置或 ros2_co
 
 | 文件 | 已定义内容 | 限制 |
 | --- | --- | --- |
-| [package.xml](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/package.xml) | 名称 `HEI_robot_urdf`；catkin、roslaunch、robot_state_publisher、rviz、joint_state_publisher_gui、gazebo | 元数据仍有 TODO；不是 Humble manifest |
-| [CMakeLists.txt](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/CMakeLists.txt) | catkin 安装 config/launch/meshes/urdf | 没有 ament 或 ROS 2 node 构建 |
-| [display.launch](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/launch/display.launch) | 载入 robot_description；启动 joint_state_publisher_gui、robot_state_publisher、rviz | 引用的 `urdf.rviz` 未在 Git 文件清单中找到，启动未验证 |
-| [gazebo.launch](software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/launch/gazebo.launch) | include gazebo_ros empty_world；spawn_model；static_transform_publisher；rostopic 发布 `/calibrated`，类型 `std_msgs/Bool` | 遗留示例，不是当前 MuJoCo 启动入口 |
+| [package.xml](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/package.xml) | 名称 `HEI_robot_urdf`；catkin、roslaunch、robot_state_publisher、rviz、joint_state_publisher_gui、gazebo | 元数据仍有 TODO；不是 Humble manifest |
+| [CMakeLists.txt](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/CMakeLists.txt) | catkin 安装 config/launch/meshes/urdf | 没有 ament 或 ROS 2 node 构建 |
+| [display.launch](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/launch/display.launch) | 载入 robot_description；启动 joint_state_publisher_gui、robot_state_publisher、rviz | 引用的 `urdf.rviz` 未在 Git 文件清单中找到，启动未验证 |
+| [gazebo.launch](../../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/model/HEI_robot_urdf/launch/gazebo.launch) | include gazebo_ros empty_world；spawn_model；static_transform_publisher；rostopic 发布 `/calibrated`，类型 `std_msgs/Bool` | 遗留示例，不是当前 MuJoCo 启动入口 |
 
 [I] ROS 1 标准节点通常通过 joint states 和 TF 连接，但仓库没有实际运行记录，不能据此证明 TF 已正确发布。
 `gazebo.launch` 的静态变换方向为 `base_link → base_footprint`，而 URDF 父子为反方向；
@@ -589,10 +590,10 @@ pre-commit 可能自动修复文件，全量 E2E 可能下载权重/访问网络
 | 机械臂规划控制 | ROS workspace README → URDF/TCP/夹爪 → Kinematics → arm runtime/动作协议 → 控制权设计 | 碰撞模型、轨迹单位/限位、取消/停止、规划到执行接口 |
 | 上游升级 | UPSTREAM → CHANGELOG/pyproject/lock → HEI 注册 → client 父类/processor/datasets/rollout → 回归 | 保留 HEI 模块、双机一致、检查默认参数漂移 |
 
-进一步算法阅读：[ACT 文档](software/lerobot-hei-rebot-lift/docs/source/policy_act_README.md)
-→ [ACT 实现](software/lerobot-hei-rebot-lift/src/lerobot/policies/act/modeling_act.py)；
-[SmolVLA 文档](software/lerobot-hei-rebot-lift/docs/source/policy_smolvla_README.md)
-→ [SmolVLA 实现](software/lerobot-hei-rebot-lift/src/lerobot/policies/smolvla/modeling_smolvla.py)。
+进一步算法阅读：[ACT 文档](../../software/lerobot-hei-rebot-lift/docs/source/policy_act_README.md)
+→ [ACT 实现](../../software/lerobot-hei-rebot-lift/src/lerobot/policies/act/modeling_act.py)；
+[SmolVLA 文档](../../software/lerobot-hei-rebot-lift/docs/source/policy_smolvla_README.md)
+→ [SmolVLA 实现](../../software/lerobot-hei-rebot-lift/src/lerobot/policies/smolvla/modeling_smolvla.py)。
 其他策略按 `policies/factory.py` 的实际映射寻找，不因为目录存在就承诺兼容 HEI。
 
 ## 13. 当前开发状态、已知问题和后续计划
@@ -692,8 +693,8 @@ IP 与环境可能变化，部署前重新确认；本文不固化本机 IP、�
 - **更新触发**：入口/路径重命名、协议字段/单位/端口变化、模型/TF 修改、依赖基线升级、ROS 包落地、
   新测试/CI、PICO 适配结论、实机验证和部署基线变化。
 - **维护位置**：本文件只保存架构、约束、证据与索引；详细安装在根 README，操作在 examples/VR README，
-  Git 与双机流程在 docs/git_workflow，模块测试在模块 README。避免拷贝长篇命令产生多份真相。
-  多 Agent 协作、分派与任务台账见 [多 Agent 协作工作流](docs/MULTI_AGENT_WORKFLOW.md)。
+  Git 与双机流程在 docs/workflow/git_workflow，模块测试在模块 README。避免拷贝长篇命令产生多份真相。
+  多 Agent 协作、分派与任务台账见 [多 Agent 协作工作流](MULTI_AGENT_WORKFLOW.md)。
 - **新增模块**：补 P2/P3 相对链接、目录职责、输入输出、依赖、启动/停止、验证方式与状态；不能只往目录树加名字。
 - **状态记录**：每次确认写明日期、提交/工作区状态、机器角色、命令或用户反馈来源、结果、未覆盖范围；
   原风险移为已解决时注明证据，不无依据删除。

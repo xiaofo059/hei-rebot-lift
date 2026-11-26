@@ -82,7 +82,7 @@
 
 - **文档任务通常 L1**；**仿真任务按其目标执行 L2/L3/L4**；两者都**不要求**无关的硬件确认。
 - 涉及运动的任务：L7 前置条件逐项满足并留证。
-详见 [../MULTI_AGENT_WORKFLOW.md](../MULTI_AGENT_WORKFLOW.md) 第 10 节。
+详见 [MULTI_AGENT_WORKFLOW.md](MULTI_AGENT_WORKFLOW.md) 第 10 节。
 
 ## 10. 交付
 
@@ -123,4 +123,4 @@
 | **Review findings** | 编号、优先级、证据、要求动作（如 RF-001 P2） |
 | **复审记录** | 更正内容、复审结论、接受日期 |
 
-状态含义与流转见 [../MULTI_AGENT_WORKFLOW.md](../MULTI_AGENT_WORKFLOW.md) 第 15 节。
+状态含义与流转见 [MULTI_AGENT_WORKFLOW.md](MULTI_AGENT_WORKFLOW.md) 第 15 节。

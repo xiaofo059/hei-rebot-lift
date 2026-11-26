@@ -1,7 +1,7 @@
 # 自研扩展
 
 本目录存放 HEI ReBot Lift 的自研功能，由当前 Fork 统一管理。
-开发与上游同步方式见 [双机工作流](../docs/git_workflow_zh.md)。
+开发与上游同步方式见 [双机工作流](../docs/workflow/git_workflow_zh.md)。
 
 | 目录 | 用途 | 当前状态 |
 | --- | --- | --- |

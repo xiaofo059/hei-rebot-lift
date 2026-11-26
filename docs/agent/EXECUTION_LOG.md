@@ -1,7 +1,7 @@
 # 执行与复审日志（EXECUTION_LOG）
 
 > **追加式日志**：执行 Agent 只追加自己的条目，不改写他人条目；Codex 可追加 Review/复审结论。
-> 证据要求见 [TASK_TEMPLATE.md](TASK_TEMPLATE.md)；流程见 [../MULTI_AGENT_WORKFLOW.md](../MULTI_AGENT_WORKFLOW.md)。
+> 证据要求见 [TASK_TEMPLATE.md](TASK_TEMPLATE.md)；流程见 [MULTI_AGENT_WORKFLOW.md](MULTI_AGENT_WORKFLOW.md)。
 > 本文件不复制会话原文；只记录可核查的摘要与证据位置，并做脱敏。
 
 ---

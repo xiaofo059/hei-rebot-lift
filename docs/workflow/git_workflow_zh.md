@@ -180,8 +180,8 @@ MID360 使用官方 `livox_ros_driver2` 和其要求的 Livox-SDK2。驱动版�
 导航网关。需要同时导航和操作双臂时，再将各请求源接入同一仲裁层，由唯一发送者组装动作。
 上游 host 当前没有这套多源仲裁能力。
 
-接口依据：[动作组装与底盘换算源码](../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py)、
-[host 通信与看门狗源码](../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py)。上游升级后重新核对。
+接口依据：[动作组装与底盘换算源码](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py)、
+[host 通信与看门狗源码](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py)。上游升级后重新核对。
 
 桥接必须拒绝过期请求；导航停止、输入超时、模式切换和网络中断时撤销速度请求并停止底盘。
 网关不能持续转发旧速度，从而让 host 的看门狗失效。现有 host 看门狗停止底盘和升降，
@@ -359,7 +359,7 @@ Jetson 等待候选版本通过离线检查后再联调，不在运行中的控�
 提交，记录修改文件、原因、依赖的上游行为和回归测试。上游升级时检查补丁是否仍必要，
 已被上游吸收就去掉冗余实现。可将通用修复单独整理后反馈给母项目。
 
-HEI 内置 LeRobot 的同步边界见 [UPSTREAM.md](../software/lerobot-hei-rebot-lift/UPSTREAM.md)。
+HEI 内置 LeRobot 的同步边界见 [UPSTREAM.md](../../software/lerobot-hei-rebot-lift/UPSTREAM.md)。
 默认跟随 HEI 作者完成的 LeRobot 集成，不额外把 Hugging Face LeRobot 的 `main` 直接混入本仓库。
 
 ## 8. 验证、部署与回退

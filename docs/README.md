@@ -2,6 +2,22 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+## Browse by Document Type
+
+The `docs/` root contains navigation. Place new documents in the appropriate directory below,
+keeping translated versions together. Some guides are currently available only in Chinese.
+
+| Directory | Purpose | Documents |
+| --- | --- | --- |
+| `plan/` | Development plans and proposed validation | [PICO USB teleoperation plan](plan/PICO_USB_WIRED_TELEOP_PLAN.md) |
+| `guides/` | Usage, configuration, modeling, and deployment | [USB teleoperation](guides/PICO_USB_WIRED_TELEOP.md), [Camera TF modeling](guides/Camera_TF_SW2URDF_Guide_zh.md), [Pi0.5 training](guides/pi05_autodl_training_zh.md), [SmolVLA deployment](guides/smolvla_jetson_deployment_zh.md) |
+| `reports/` | Measurements, acceptance limits, and troubleshooting records | [USB measurements](reports/PICO_USB_WIRED_TELEOP_RESULTS.md), [Jetson icon troubleshooting](reports/jetson_system_icons.md) / [中文](reports/jetson_system_icons_zh.md) |
+| `workflow/` | Git, branches, and development across machines | [Git workflow](workflow/git_workflow.md) / [中文](workflow/git_workflow_zh.md) |
+| `agent/` | Agent project guide, coordination, templates, task tracking, and evidence | [Project guide](agent/README_FOR_AGENTS.md), [Workflow](agent/MULTI_AGENT_WORKFLOW.md), [Task template](agent/TASK_TEMPLATE.md), [Task board](agent/TASK_BOARD.md), [Review checklist](agent/REVIEW_CHECKLIST.md), [Execution log](agent/EXECUTION_LOG.md), [Evidence index](agent/evidence/README.md) |
+
+Keep plans separate from measured results. Plan completion does not establish full hardware
+acceptance; consult the corresponding test record for its verified scope.
+
 ## Start Here
 
 Follow this order: prepare hardware, deploy environments, test pure simulation,
@@ -19,8 +35,8 @@ and keep the emergency stop reachable.
 | Debugging and data collection | [Examples guide](../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README.md) | Port binding, lift/chassis tests, recording, resume, cleanup |
 | Training and inference | [Examples guide](../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README.md) | ACT/SmolVLA, checkpoint paths, replay, evaluate, rollout |
 | Reproduction and collaboration | [Community](../community/README.md) | WeChat group, contact details, QR code |
-| Jetson system icon troubleshooting | [Missing-icon repair record](jetson_system_icons.md) | SVG decoding, interrupted dpkg configuration, recovery and prevention |
-| Git workflow | [Git workflow](git_workflow.md) | Branch model, dual-machine setup, upstream sync, daily commits |
+| Jetson system icon troubleshooting | [Missing-icon repair record](reports/jetson_system_icons.md) | SVG decoding, interrupted dpkg configuration, recovery and prevention |
+| Git workflow | [Git workflow](workflow/git_workflow.md) | Branch model, dual-machine setup, upstream sync, daily commits |
 
 ## README Map and Maintenance
 

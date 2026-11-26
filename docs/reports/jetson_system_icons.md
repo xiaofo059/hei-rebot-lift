@@ -1,6 +1,6 @@
 # Jetson System Icon Troubleshooting
 
-[English](jetson_system_icons.md) | [中文](jetson_system_icons_zh.md) | [Documentation index](README.md)
+[English](jetson_system_icons.md) | [中文](jetson_system_icons_zh.md) | [Documentation index](../README.md)
 
 Applies to Jetson, Ubuntu 22.04, ARM64, and the GNOME desktop. Recorded on 2026-09-18.
 This guide covers missing Wi-Fi and file-manager button icons, not damaged photos,

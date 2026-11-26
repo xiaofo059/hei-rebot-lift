@@ -8,7 +8,7 @@
 USB 单轮 RTT 中位数 4.63 ms（Wi-Fi 14.00 ms），P95 8.99 ms（Wi-Fi 45.49 ms）。
 用户已完成双臂、夹爪实机遥操并反馈更流畅。补测时出现一次非人为 USB 断线与枚举错误 -71，
 用户选择结束补测；底盘、升降仍未验收。下次先检查插头/数据线/接口，用 `--vr-only`
-确认移动头显时连接稳定，再启动机器人。详见 [实测记录](PICO_USB_WIRED_TELEOP_RESULTS.md)。
+确认移动头显时连接稳定，再启动机器人。详见 [实测记录](../reports/PICO_USB_WIRED_TELEOP_RESULTS.md)。
 
 ## 首次准备
 
@@ -105,4 +105,4 @@ python3 software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/debug/pico_usb.p
 
 依据：[Android 官方 ADB reverse](https://developer.android.com/develop/ui/views/layout/webapps/access-local-server)、
 [PICO 官方开发者选项](https://developer.picoxr.com/document/distribute/functional-requirement-checklist-for-official-apps/)。
-实测结果与未验证项另见 `PICO_USB_WIRED_TELEOP_RESULTS.md`。
+实测结果与未验证项另见 [实测记录](../reports/PICO_USB_WIRED_TELEOP_RESULTS.md)。

@@ -585,6 +585,6 @@ Failed to connect to Speech Dispatcher
 `https://localhost:8443` 并进入 VR。完整启动先验证 USB 双手柄输入，再启动机器人。
 退出测试用 Telegrip 后才能运行完整启动，避免端口冲突。
 
-首次授权、真机启动/退出、拔插恢复与 Wi-Fi/USB 性能对照见根目录
-[`PICO_USB_WIRED_TELEOP.md`](../../../../PICO_USB_WIRED_TELEOP.md)。USB 断流后 IK 保持锁定，
+首次授权、真机启动/退出、拔插恢复与 Wi-Fi/USB 性能对照见仓库的 `docs/guides/` 目录
+[`PICO_USB_WIRED_TELEOP.md`](../../../../docs/guides/PICO_USB_WIRED_TELEOP.md)。USB 断流后 IK 保持锁定，
 恢复连接也需正常重启 IK，不能自动回退 Wi-Fi。

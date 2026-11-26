@@ -2,8 +2,8 @@
 
 日期：2026-11-26（Asia/Shanghai）
 
-执行进展与证据见 [实测记录](PICO_USB_WIRED_TELEOP_RESULTS.md)，使用方式见
-[有线遥操说明](PICO_USB_WIRED_TELEOP.md)。以下保留原实施计划。
+执行进展与证据见 [实测记录](../reports/PICO_USB_WIRED_TELEOP_RESULTS.md)，使用方式见
+[有线遥操说明](../guides/PICO_USB_WIRED_TELEOP.md)。以下保留原实施计划。
 
 ## 执行中的范围调整
 

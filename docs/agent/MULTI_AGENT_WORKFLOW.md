@@ -1,10 +1,10 @@
 # HEI ReBot Lift 多 Agent 协作工作流
 
 > 本文是**协作流程约定**，不是机器人功能说明，也不产生任何硬件或代码修改授权。
-> 建立日期：2026-10-14（Asia/Shanghai）。架构与安全边界以 [README_FOR_AGENTS.md](../README_FOR_AGENTS.md) 为准；
-> Git 分支与双机同步以 [git_workflow_zh.md](git_workflow_zh.md) 为准。本文只补充**多 Agent 如何分工、分派、取证和验收**。
+> 建立日期：2026-10-14（Asia/Shanghai）。架构与安全边界以 [README_FOR_AGENTS.md](README_FOR_AGENTS.md) 为准；
+> Git 分支与双机同步以 [git_workflow_zh.md](../workflow/git_workflow_zh.md) 为准。本文只补充**多 Agent 如何分工、分派、取证和验收**。
 >
-> **新 Agent 上手顺序**：先读 [README_FOR_AGENTS.md](../README_FOR_AGENTS.md) 与其中引用的架构文档 →
+> **新 Agent 上手顺序**：先读 [README_FOR_AGENTS.md](README_FOR_AGENTS.md) 与其中引用的架构文档 →
 > 再读本工作流 → 然后才接任务。不要先接任务再补背景。
 
 ## 1. 目标、范围与规则层级
@@ -133,13 +133,13 @@ flowchart LR
 
 | 内容 | 位置 |
 | --- | --- |
-| 架构、约束、证据分级 | [README_FOR_AGENTS.md](../README_FOR_AGENTS.md) |
-| Git / 双机同步 | [git_workflow_zh.md](git_workflow_zh.md) |
+| 架构、约束、证据分级 | [README_FOR_AGENTS.md](README_FOR_AGENTS.md) |
+| Git / 双机同步 | [git_workflow_zh.md](../workflow/git_workflow_zh.md) |
 | 角色、分派、监控、降级 | 本文 |
-| 任务台账（Codex 单写） | [agent/TASK_BOARD.md](agent/TASK_BOARD.md) |
-| 提示词字段定义 | [agent/TASK_TEMPLATE.md](agent/TASK_TEMPLATE.md) |
-| 验收检查项 | [agent/REVIEW_CHECKLIST.md](agent/REVIEW_CHECKLIST.md) |
-| 执行与复审记录 | [agent/EXECUTION_LOG.md](agent/EXECUTION_LOG.md) |
+| 任务台账（Codex 单写） | [agent/TASK_BOARD.md](TASK_BOARD.md) |
+| 提示词字段定义 | [agent/TASK_TEMPLATE.md](TASK_TEMPLATE.md) |
+| 验收检查项 | [agent/REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) |
+| 执行与复审记录 | [agent/EXECUTION_LOG.md](EXECUTION_LOG.md) |
 
 > 本文**不复制**模板正文；模板字段以 TASK_TEMPLATE.md 为唯一出处，修改时只改该文件。
 
@@ -175,7 +175,7 @@ flowchart LR
 
 ## 7. 提示词模板
 
-分派任务时使用 [agent/TASK_TEMPLATE.md](agent/TASK_TEMPLATE.md)，覆盖 14 个字段：
+分派任务时使用 [agent/TASK_TEMPLATE.md](TASK_TEMPLATE.md)，覆盖 14 个字段：
 背景、架构、目标、环境、允许文件、禁止文件、技术约束、步骤、测试、交付、验收、异常、Git、报告格式；
 并附机器指纹、base SHA、权限范围、硬件授权范围、日志证据要求。
 
@@ -229,7 +229,7 @@ flowchart LR
 4. 核对结论与证据的强度匹配（静态检查 ≠ 功能验收）。
 5. 记录 findings（编号 + 优先级 + 证据），执行端更正后复审并记录结论。
 
-详见 [agent/REVIEW_CHECKLIST.md](agent/REVIEW_CHECKLIST.md)。
+详见 [agent/REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md)。
 
 ## 10. 分层测试与验收记录
 
@@ -261,7 +261,7 @@ flowchart LR
 
 ## 11. Git 协同
 
-- 沿用 [git_workflow_zh.md](git_workflow_zh.md)：功能走任务分支或隔离 worktree，共享分支不重写历史。
+- 沿用 [git_workflow_zh.md](../workflow/git_workflow_zh.md)：功能走任务分支或隔离 worktree，共享分支不重写历史。
 - **本次例外记录**：003-DOCS 为串行文档任务，直接在 `dev` 工作区实施，不新建分支；这与"优先任务分支"的默认约定不同，属明确记录的例外。
 - 禁止强推、`reset --hard`、上游推送、清理用户未跟踪文件。
 - 代码同步必须记录 **SHA 或明确文件哈希**；不同 DSH 不共享文件与上下文。
@@ -344,7 +344,7 @@ TODO → PLANNED → DISPATCHED → RUNNING → REVIEW → TESTING → DONE
 - **只有 Codex 在确认验收后才能写入 `DONE`**；DSH 报告结束 ≠ 验收通过。
 - `CANCELLED` 是**合法的预期结果**（例如停止能力演练），不表示失败。
 - `NEEDS_FIX` 由 Review findings 触发，执行端更正后回到 `REVIEW`。
-- 台账文件 [agent/TASK_BOARD.md](agent/TASK_BOARD.md) **由 Codex 单写**，DSH 仅按指令初始化，之后不改。
+- 台账文件 [agent/TASK_BOARD.md](TASK_BOARD.md) **由 Codex 单写**，DSH 仅按指令初始化，之后不改。
 
 ## 16. 维护约定
 

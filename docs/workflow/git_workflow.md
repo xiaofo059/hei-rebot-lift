@@ -211,8 +211,8 @@ upstream workflows. Simultaneous navigation and arm control requires routing req
 through one arbiter and one complete-action sender. The upstream host does not currently
 provide that arbitration.
 
-Source references: [action assembly and chassis conversion](../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py)
-and [host transport and watchdog](../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py).
+Source references: [action assembly and chassis conversion](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift.py)
+and [host transport and watchdog](../../software/lerobot-hei-rebot-lift/src/lerobot/robots/hei_rebot_lift/hei_rebot_lift_host.py).
 Recheck these behaviors after upstream upgrades.
 
 Reject expired requests. Navigation stop, input timeout, mode changes, and disconnection
@@ -420,7 +420,7 @@ files, rationale, upstream behavior relied on, and regression tests. Reassess it
 upgrade and remove redundant implementation once upstream incorporates the fix.
 General improvements can be prepared separately for contribution upstream.
 
-See [UPSTREAM.md](../software/lerobot-hei-rebot-lift/UPSTREAM.md) for the bundled LeRobot
+See [UPSTREAM.md](../../software/lerobot-hei-rebot-lift/UPSTREAM.md) for the bundled LeRobot
 integration boundary. Normally follow HEI's integrated LeRobot updates; do not separately
 merge Hugging Face LeRobot's `main` directly into this repository.
 

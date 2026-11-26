@@ -1,6 +1,6 @@
 # Jetson 系统图标红叉排障记录
 
-[English](jetson_system_icons.md) | [中文](jetson_system_icons_zh.md) | [文档导航](README_zh.md)
+[English](jetson_system_icons.md) | [中文](jetson_system_icons_zh.md) | [文档导航](../README_zh.md)
 
 适用环境：Jetson、Ubuntu 22.04、ARM64、GNOME 桌面。记录日期：2026-09-18。
 本文处理 Wi-Fi、文件管理器返回按钮等系统图标缺失，不是相机画面、照片损坏或机器人控制故障。

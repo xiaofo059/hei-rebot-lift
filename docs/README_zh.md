@@ -2,6 +2,20 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+## 按文档用途查找
+
+`docs/` 根目录保留导航；新增文档按用途放入下列目录，中英文版本放在一起。
+
+| 目录 | 用途 | 文档入口 |
+| --- | --- | --- |
+| `plan/` | 开发、实施计划及待验证事项 | [PICO USB 有线遥操计划](plan/PICO_USB_WIRED_TELEOP_PLAN.md) |
+| `guides/` | 使用、配置、建模和部署指南 | [USB 遥操](guides/PICO_USB_WIRED_TELEOP.md)、[相机 TF 建模](guides/Camera_TF_SW2URDF_Guide_zh.md)、[Pi0.5 训练](guides/pi05_autodl_training_zh.md)、[SmolVLA 部署](guides/smolvla_jetson_deployment_zh.md) |
+| `reports/` | 实测结果、验收边界和故障处理记录 | [USB 实测](reports/PICO_USB_WIRED_TELEOP_RESULTS.md)、[Jetson 图标排障（中文）](reports/jetson_system_icons_zh.md) / [English](reports/jetson_system_icons.md) |
+| `workflow/` | Git、分支及双机开发流程 | [Git 工作流（中文）](workflow/git_workflow_zh.md) / [English](workflow/git_workflow.md) |
+| `agent/` | Agent 项目入口、协作流程、任务模板、台账与证据 | [项目入口](agent/README_FOR_AGENTS.md)、[协作流程](agent/MULTI_AGENT_WORKFLOW.md)、[任务模板](agent/TASK_TEMPLATE.md)、[任务台账](agent/TASK_BOARD.md)、[审查清单](agent/REVIEW_CHECKLIST.md)、[执行记录](agent/EXECUTION_LOG.md)、[证据索引](agent/evidence/README.md) |
+
+计划与实测结果分开维护；完成计划不代表全部实机验收通过，具体状态以对应记录为准。
+
 ## 从这里开始
 
 推荐顺序：准备硬件 → 部署环境 → 纯仿真验证 → 单模块硬件调试 → 真机遥操作 →
@@ -16,12 +30,12 @@
 | 模型与控制入口 | [MuJoCo IK 说明](../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/VR_mujoco_ik/mujoco_ik/README_zh.md) | 完整模型仿真/真机、旧双臂入口、自检 |
 | 调试与数据采集 | [示例使用教程](../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README_zh.md) | 端口绑定、升降/底盘调试、录制、续录与清洗 |
 | 训练与推理 | [示例使用教程](../software/lerobot-hei-rebot-lift/examples/hei_rebot_lift/README_zh.md) | ACT/SmolVLA、模型路径、回放、评估与 rollout |
-| SmolVLA Jetson 部署 | [JetPack 6.2 原生 Conda 流程](smolvla_jetson_deployment_zh.md) | Python 3.10 兼容、CUDA wheel、离线权重与实机 rollout |
-| AutoDL 训练与部署 Pi0.5 | [RTX PRO 6000 完整流程](pi05_autodl_training_zh.md) | 48 GB 专家微调、检查点兼容、SSH 隧道与异步真机推理 |
+| SmolVLA Jetson 部署 | [JetPack 6.2 原生 Conda 流程](guides/smolvla_jetson_deployment_zh.md) | Python 3.10 兼容、CUDA wheel、离线权重与实机 rollout |
+| AutoDL 训练与部署 Pi0.5 | [RTX PRO 6000 完整流程](guides/pi05_autodl_training_zh.md) | 48 GB 专家微调、检查点兼容、SSH 隧道与异步真机推理 |
 | 交流与合作 | [社区](../community/README_zh.md) | 微信群、联系方式与二维码 |
-| Jetson 系统图标排障 | [红叉图标修复记录](jetson_system_icons_zh.md) | SVG 解码、被中断的 dpkg 配置、修复流程与预防 |
-| Git 工作流 | [Git 工作流](git_workflow_zh.md) | 分支模型、双机配置、同步上游与日常提交流程 |
-| 多 Agent 协作 | [多 Agent 协作工作流](MULTI_AGENT_WORKFLOW.md) | 角色分工、任务流程 1–8、分派与监控、独立 Review、安全与降级 |
+| Jetson 系统图标排障 | [红叉图标修复记录](reports/jetson_system_icons_zh.md) | SVG 解码、被中断的 dpkg 配置、修复流程与预防 |
+| Git 工作流 | [Git 工作流](workflow/git_workflow_zh.md) | 分支模型、双机配置、同步上游与日常提交流程 |
+| 多 Agent 协作 | [多 Agent 协作工作流](agent/MULTI_AGENT_WORKFLOW.md) | 角色分工、任务流程 1–8、分派与监控、独立 Review、安全与降级 |
 
 ## README 分布与维护
 
